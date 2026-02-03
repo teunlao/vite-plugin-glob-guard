@@ -1,17 +1,14 @@
 # vite-plugin-glob-guard
 
-Opt-in guardrails for `import.meta.glob(...)`.
+Fail the build when a required `import.meta.glob(...)` matches zero files.
 
 ## What it is
 
 When a glob pattern stops matching (rename/move, wrong extension, negation patterns, etc.),
 Vite typically does not fail the build; you can end up with an empty object `{}`.
 
-This plugin is meant to make that failure mode opt-in and explicit: mark a glob call site
-as required and fail the build if it matches zero files.
-
-This plugin lets you mark some glob imports as required and fail the build when
-they match zero files.
+This plugin makes that failure mode opt-in and explicit: mark a glob call site as
+required and fail the build if it matches zero files.
 
 ## Install
 
@@ -40,24 +37,12 @@ Mark required call sites:
 const posts = import.meta.glob('./posts/*.md', { eager: true })
 ```
 
-CommonJS config (if you use `vite.config.cjs`):
-
-```js
-const globGuard = require('vite-plugin-glob-guard')
-
-module.exports = {
-  plugins: [globGuard()],
-}
-```
-
 ## Options
 
 ```ts
 export interface GlobGuardOptions {
   mode?: 'annotated' | 'all'
   failOnBuild?: boolean
-  checkOnServe?: boolean
-  failOnServe?: boolean
   report?: false | true | { file: string }
   ignoreImporters?: (string | RegExp)[]
 }
@@ -67,8 +52,6 @@ Defaults:
 
 - `mode: 'annotated'`
 - `failOnBuild: true`
-- `checkOnServe: false`
-- `failOnServe: false`
 - `report: false`
 
 ## Example error
@@ -88,10 +71,3 @@ Defaults:
 ## Notes
 
 - Vite 7+ only.
-- Vue/Svelte: the plugin inspects `<script>` blocks (including `<script setup>` and
-  Svelte `context="module"`).
-- Astro: the plugin inspects frontmatter (`--- ... ---`).
-
-## Design notes
-
-See `AGENTS.md` for the detailed spec, non-goals, and implementation plan.
