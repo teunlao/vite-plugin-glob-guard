@@ -1,0 +1,3 @@
+import './Page.astro'
+
+export {}
